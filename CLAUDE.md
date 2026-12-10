@@ -1,5 +1,7 @@
 # recipe-site
 
+History before 10/12/2026: notes/history/CLAUDE-history-2026-12-10.md (read only when needed).
+
 Static household cookbook site, published via GitHub Pages from `docs/` on `main`.
 
 **Live URL**: https://douglashblackwood.github.io/recipe-site/
@@ -16,17 +18,15 @@ This is Douglas's only **public** GitHub repo (free GitHub Pages requires it). H
 - **Source of truth stays in `~/Projects/meal-planner/`** (recipe `.md` files + `recipes-index.json`) and `~/Projects/bir-curry-reference/index.html`. This repo holds only the generated/published site.
 - Pages are **hand-crafted by Claude** (Douglas's choice, 11/06/2026): no build script. Units were cleaned up from the meal-planner files (e.g. "Chicken Breast: 1000" → "1 kg chicken breast") with per-recipe judgment.
 - `docs/style.css` is the shared design system (cookwell.com-inspired: Fraunces + Inter, warm cream, category colours). `docs/index.html` has the search/filter JS; each recipe page has a small inline script for tickable ingredients and tap-to-complete steps (persisted in localStorage).
-- **Design refresh (03/07/2026):** light + dark palettes via `prefers-color-scheme` (auto, no toggle); illustrated editorial index: poster-scale masthead ("Blackwood *Kitchen*", hero still-life), sections (Curries, Everyday Mains, Pasta, Fish & Seafood, Korean & Vietnamese, Project Cooks, Components) each headed by a colour-washed band with its own gouache illustration, filter JS hides empty sections; a "Tonight" strip appears in the masthead when the plan feed has today's dinner; the BIR reference is a normal card in Curries (deliberately demoted 03/07, not a hero banner — don't re-elevate it); cards get a category-colour wash + hover lift; recipe meta pills are a hairline strip (CSS-only, same HTML); every recipe/component page has a fixed "Cook mode" button (bigger type + screen wake-lock; wake-lock needs HTTPS so it works live but not on file://); print stylesheet included. `docs/.nojekyll` makes Pages serve files raw (a Jekyll build jammed 03/07; don't remove it). New recipe pages must include the cookbtn button + its script block (copy from any existing page) (no feedback include: the form was removed 02/09/2026) before `</body>`.
-- **Feedback loop REMOVED 02/09/2026** (Douglas: the website form never worked the way we wanted). Cook reports now come from the Nutrition Bot (or Claude on the Mac) into the household platform; `docs/feedback.js` is deleted and no recipe page carries a form.
+- **Design (03/07/2026):** no Jekyll: `docs/.nojekyll` makes Pages serve files raw (a Jekyll build jammed 03/07; don't remove it). New recipe and component pages must include the cookbtn button + its script block (copy from any existing page) before `</body>` (no feedback include: the form was removed 02/09/2026). The BIR reference is a normal card in Curries, deliberately demoted 03/07 (not a hero banner; don't re-elevate it). Light and dark palettes follow `prefers-color-scheme`. Visual detail is in `docs/style.css` and the history file.
+- **Feedback loop REMOVED 02/09/2026**: cook reports come from the Nutrition Bot (or Claude on the Mac) into the household platform; no recipe page carries a form.
 - `docs/bir-curry-system.html` is a copy of `bir-curry-reference/index.html` with a back link injected after `<div class="wrap">`.
 
-## Current state (28/07/2026)
+## Current state
 
-- **33 recipes + 3 components + the BIR reference.** Frittata (feta rejected) and Parmesan Crumbed Fish removed; 6 Korean/Vietnamese trial recipes added (green "trial" pills), Jalfrezi + Saag Balti converged onto the BIR system, pizza upgraded (cold ferment, pizza oven). Four Tommy Cole trials added 28/07/2026 (Tahini Miso Chicken, Chicken Katsu in Curries, Miso Glazed Salmon with Kimchi Fried Rice, Bibimbap) — pages were needed so the This Week pool could link them; family names in the source .md notes rephrased generically.
-- **Best-version pass (23/06/2026):** a free-improvements red-team and a best-version audit (named/primary sources) were applied across the book. 20 recipes upgraded (e.g. pressure-cooker bolognese, pizza dough fix, dry-brine + spatchcock roast chicken, sumac burger sauce, panko meatballs, vodka + rice-flour fish batter, Korean/Vietnamese trial refinements, seed-oil swaps); the previously-blank Fajitas page was researched and written. Reports + rationale in `meal-planner/notes/recipe-redteam-2026-06-23.html` and `recipe-best-version-audit-2026-06-23.html`. Owner overrides kept: Thai chicken keeps its veg, Norma keeps parmesan, shawarma keeps breast. Method: red-team (executed well?) then best-version audit (right recipe?), now the default for cookbook work.
-- **Spaghetti Bolognese v2 (08/09/2026):** rewritten to fit an hour in the Ninja (bacon rendered first, crust on the mince, purée cooked out, chicken stock powder + Marmite in place of beef stock, frozen garlic, 20 min pressure, pasta finished in the sauce). Site page and meal-planner source updated together; not yet cooked, so no cook report logged.
 - **Components rule (Douglas's):** a component gets its own page in `docs/components/` only if MULTIPLE recipes depend on it. Current three: BIR Mix Powder, Chicken Tikka, Homemade Chilli Powder. Single-recipe sub-parts stay inline; the BIR base stays in the BIR reference only.
 - **Trials' meal-planner paperwork** (`.md` files, recipes-index, recipe-discovery registration) is deliberately deferred until first cook; see memory `recipe_critique_pending.md`.
+- Macaroni Cheese stays listed with a "retired" pill (dairy rule).
 
 ## Imagery
 
@@ -39,15 +39,9 @@ This is Douglas's only **public** GitHub repo (free GitHub Pages requires it). H
 - `docs/this-week.html` renders the week's POOL of dinners (no dates: the household cooks any pool meal any night). **No plan data lives in this repo**: the page fetches the pool from the household platform's public feed `https://tsyqmdozrlqotcjkinxk.supabase.co/functions/v1/recipe-feedback?this_week=1` (published pool plus the ids cooked so far this week, one call; since 02/09/2026, replacing the gist). The Kitchen Bot publishes a pool by marking it published on the platform; nothing is pushed to GitHub.
 - A pool meal only gets a click-through on this-week.html if a matching page exists in `docs/recipes/` (the platform's `recipes` table holds each recipe's page link, loaded from `recipes-index.json` by `household-platform/scripts/load_meals.py`) - create the site page BEFORE pooling a new recipe, or it renders as plain text (bit us 28/07/2026 with the Tommy Cole trials).
 - The index masthead strip now shows "This week · N dinners in the pool" (was "Tonight: <meal>", retired with dates).
-- Publishing a week: `python3 ~/.claude/scripts/publish_meal_plan.py [--week YYYY-MM-DD]` reads the week's `pool` from meal-planner's `meal-plan.json` and updates the gist. Apple Reminders sync was REMOVED the same day; this page is the household's only meal interface.
 
 ## Updating
 
 - **Recipe changed/added in meal-planner** → ask Claude to add/update the matching page in `docs/recipes/` (follow an existing page as the template), add a card to `docs/index.html`, commit, push. Live in ~1 min.
 - **BIR reference changed** → re-copy with the back link:
   `python3 -c "from pathlib import Path; src=Path.home()/'Projects/bir-curry-reference/index.html'; out=Path('docs/bir-curry-system.html'); h=src.read_text(); out.write_text(h.replace('<div class=\"wrap\">','<div class=\"wrap\">\n<p style=\"margin:0 0 14px\"><a href=\"index.html\" style=\"color:#b5471f;font-weight:600;text-decoration:none;font-size:.9rem\">&larr; All recipes</a></p>',1))"`
-
-## Data notes
-
-- The source-file defects found at launch (Norma's missing tomatoes, Pregnant Jools and Shawarma truncations) were fixed at source in meal-planner on 11/06/2026; site and sources now agree.
-- Macaroni Cheese stays listed with a "retired" pill (dairy rule).
